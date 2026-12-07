@@ -1,0 +1,21 @@
+# Greenhouse "board tokens": the last part of boards.greenhouse.io/<token>.
+# Starter list only. Any token that does not work is reported in the health
+# message so it can be fixed or removed. Step 3 adds automatic discovery.
+greenhouse:
+  - stripe
+  - intercom
+  - datadog
+  - okta
+  - cloudflare
+  - mongodb
+  - twilio
+  - dropbox
+  - coinbase
+  - elastic
+  - airbnb
+  - reddit
+  - asana
+  - squarespace
+  - gitlab
+  - fastly
+  - pagerduty

@@ -1,0 +1,97 @@
+# Edit this file to change what you are alerted about. No coding needed.
+
+# Tier A: instant Telegram alert. Matched as whole words/phrases, case-insensitive.
+tier_a:
+  - Cybersecurity
+  - Cyber Security
+  - Information Security
+  - InfoSec
+  - Security Engineer
+  - Security Analyst
+  - Security Specialist
+  - Security Architect
+  - Security Consultant
+  - IT Security
+  - Product Security
+  - Cyber Analyst
+  - Cyber Engineer
+  - Security Operations
+  - SecOps
+  - SOC
+  - Detection Engineer
+  - Detection and Response
+  - Detection & Response
+  - Cyber Defence
+  - Cyber Defense
+  - Blue Team
+  - CSIRT
+  - Incident Response
+  - Incident Responder
+  - Threat
+  - SIEM
+  - Vulnerability
+  - Cloud Security
+  - Application Security
+  - AppSec
+  - DevSecOps
+  - Security Automation
+  - Platform Security
+  - Infrastructure Security
+  - Endpoint Security
+  - Network Security
+  - IAM
+  - Identity and Access
+  - Identity Security
+  - GRC
+  - Security Compliance
+  - IT Compliance
+  - Systems Engineer
+  - System Engineer
+
+# Tier B: collected into one quiet daily digest (not instant).
+tier_b:
+  - IT Support
+  - Technical Support
+  - Desktop Support
+  - Service Desk
+
+# Any title containing one of these is dropped (applies to both tiers).
+exclude:
+  - Principal
+  - Director
+  - Head of
+  - Manager
+  - Intern
+  - Internship
+  - Graduate
+  - Junior
+  - L1
+  - Tier 1
+  - Level 1
+  - Sales
+  - Account Executive
+  - Recruiter
+  - Security Officer
+  - Guard
+  - CCTV
+
+# A job location must contain one of these words to count as Ireland.
+locations:
+  - Ireland
+  - Dublin
+  - Cork
+  - Galway
+  - Limerick
+  - Waterford
+  - Kilkenny
+  - Athlone
+  - Sligo
+  - Drogheda
+  - Dundalk
+  - Letterkenny
+  - Carlow
+  - Wexford
+
+# Safety limits
+max_instant_alerts_per_run: 15
+digest_hour_dublin: 9
