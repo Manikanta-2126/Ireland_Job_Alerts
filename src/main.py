@@ -148,7 +148,29 @@ def health_messages(st, ok, failed, seeded_jobs, total_boards, now, dry):
     return msgs
 
 
-def main():
+def preview(settings, companies):
+    """Send the roles open right now that match the filters. Changes no state."""
+    jf = JobFilter(settings)
+    found = []
+    for token in companies.get("greenhouse", []):
+        try:
+            jobs = greenhouse.fetch_board(token)
+        except greenhouse.SourceError:
+            continue
+        for job in jobs:
+            if jf.match(job["title"], job["location"]) == "A":
+                found.append(job)
+    found.sort(key=lambda j: j.get("posted", ""), reverse=True)
+    if not found:
+        notify.send("Preview: no currently open roles match your filters on the watched companies.")
+        return
+    notify.send(f"Preview: {len(found)} currently open matching roles (newest first). "
+                "These are not new alerts. This only shows the filters are working.")
+    for group in chunks(found[:40], 10):
+        body = notify.format_digest(group).split("\n", 1)[1]
+        notify.send("<b>Open matches</b>\n" + body)
+        time.sleep(SEND_PAUSE_SECONDS)
+        def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--test", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
@@ -157,6 +179,7 @@ def main():
     if args.test:
         notify.send("Test message: your job alert bot is connected and working.")
         print("Test message sent.")
+        preview(load_yaml("settings.yaml"), load_yaml("companies.yaml"))
         return
 
     settings = load_yaml("settings.yaml")
