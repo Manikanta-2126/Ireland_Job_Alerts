@@ -18,7 +18,17 @@
   "stripe": 0,
   "twilio": 0
  },
- "digest_queue": [],
+ "digest_queue": [
+  {
+   "company": "MongoDB",
+   "location": "Dublin, Ireland",
+   "posted": "2026-12-09T12:58:19-05:00",
+   "source": "greenhouse",
+   "title": "Senior IT Support Specialist",
+   "uid": "gh:mongodb:8469122",
+   "url": "https://www.mongodb.com/careers/job/?gh_jid=8469122"
+  }
+ ],
  "last_digest_date": "2026-12-09",
  "last_heartbeat_week": "2026-W50",
  "seeded_boards": [
@@ -242,6 +252,7 @@
   "gh:mongodb:8447084": "2026-12-07",
   "gh:mongodb:8447129": "2026-12-07",
   "gh:mongodb:8468225": "2026-12-09",
+  "gh:mongodb:8469122": "2026-12-09",
   "gh:okta:7560775": "2026-12-07",
   "gh:okta:8087739": "2026-12-07",
   "gh:okta:8090536": "2026-12-07",
