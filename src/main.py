@@ -170,7 +170,9 @@ def preview(settings, companies):
         body = notify.format_digest(group).split("\n", 1)[1]
         notify.send("<b>Open matches</b>\n" + body)
         time.sleep(SEND_PAUSE_SECONDS)
-        def main():
+
+
+def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--test", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
