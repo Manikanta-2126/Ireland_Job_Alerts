@@ -63,17 +63,18 @@ exclude:
   - Manager
   - Intern
   - Internship
-  - Graduate
-  - Junior
-  - L1
-  - Tier 1
-  - Level 1
   - Sales
   - Account Executive
   - Recruiter
   - Security Officer
   - Guard
   - CCTV
+  - Staff
+  - Distinguished
+  - Fellow
+  - VP
+  - Vice President
+  - New Grad
 
 # A job location must contain one of these words to count as Ireland.
 locations:
@@ -91,6 +92,9 @@ locations:
   - Letterkenny
   - Carlow
   - Wexford
+
+# Skip roles whose description asks for more than this many years of experience.
+max_years_required: 3
 
 # Safety limits
 max_instant_alerts_per_run: 15
