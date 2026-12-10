@@ -4,12 +4,15 @@
 --dry-run  fetch and filter, print what would be sent, change nothing
 """
 import argparse
+import html
 import os
+import re
 import sys
 import time
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
+import requests
 import yaml
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -32,6 +35,57 @@ def load_yaml(name: str) -> dict:
 def chunks(seq, n):
     for i in range(0, len(seq), n):
         yield seq[i:i + n]
+
+
+DETAIL_API = "https://boards-api.greenhouse.io/v1/boards/{board}/jobs/{job_id}"
+_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
+          "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
+_NUM = r"(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten)"
+_YEARS = re.compile(
+    rf"\b{_NUM}\s*(?:\+|plus)?\s*(?:(?:-|\u2013|\u2014|to)\s*{_NUM}\s*\+?\s*)?(?:or more\s+)?years?\b",
+    re.IGNORECASE)
+
+
+def required_years(text):
+    """Largest 'N+ years ... experience' figure in a job description, else None.
+
+    For a range such as '3-5 years' the lower number is used.
+    """
+    values = []
+    for m in _YEARS.finditer(text or ""):
+        window = text[max(0, m.start() - 60): m.end() + 80].lower()
+        if "experience" not in window and " exp" not in window:
+            continue
+        raw = m.group(1).lower()
+        values.append(_WORDS[raw] if raw in _WORDS else int(raw))
+    return max(values) if values else None
+
+
+def fetch_description(job):
+    """Plain-text job description, or '' if it cannot be fetched."""
+    try:
+        _, board, job_id = job["uid"].split(":", 2)
+        r = requests.get(DETAIL_API.format(board=board, job_id=job_id), timeout=15,
+                         headers={"User-Agent": "career-feed-monitor/1.0"})
+        if r.status_code != 200:
+            return ""
+        raw = html.unescape(r.json().get("content", ""))
+        text = html.unescape(re.sub(r"<[^>]+>", " ", raw))
+        return re.sub(r"\s+", " ", text)
+    except (requests.RequestException, ValueError, KeyError):
+        return ""
+
+
+def check_experience(job, settings):
+    """Return (skip, note). Roles asking for more years than allowed are skipped."""
+    limit = settings.get("max_years_required", 5)
+    text = fetch_description(job)
+    if not text:
+        return False, "description unavailable"
+    years = required_years(text)
+    if years is None:
+        return False, "experience not stated"
+    return years > limit, f"asks {years}+ yrs"
 
 
 def collect(settings, companies, st, today):
@@ -64,6 +118,12 @@ def collect(settings, companies, st, today):
                 continue
             tier = jf.classify(job["title"])
             if tier == "A":
+                skip, note = check_experience(job, settings)
+                if skip:
+                    st["seen"][job["uid"]] = today
+                    print(f"skipped over-level role: {job['title']} ({note})")
+                    continue
+                job["location"] = f"{job['location']} | {note}"
                 candidates.append(job)          # marked seen only after sending
             elif tier == "B":
                 st["digest_queue"].append(job)
@@ -159,6 +219,10 @@ def preview(settings, companies):
             continue
         for job in jobs:
             if jf.match(job["title"], job["location"]) == "A":
+                skip, note = check_experience(job, settings)
+                if skip:
+                    continue
+                job["location"] = f"{job['location']} | {note}"
                 found.append(job)
     found.sort(key=lambda j: j.get("posted", ""), reverse=True)
     if not found:
