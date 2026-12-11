@@ -1,6 +1,10 @@
-# Greenhouse "board tokens": the last part of boards.greenhouse.io/<token>.
-# Starter list only. Any token that does not work is reported in the health
-# message so it can be fixed or removed. Step 3 adds automatic discovery.
+# Employers you want watched, added to the ones found automatically in discovered.yaml.
+# Use the name from the company's jobs page address, for example:
+#   boards.greenhouse.io/stripe        -> greenhouse: stripe
+#   jobs.lever.co/palantir             -> lever: palantir
+#   jobs.ashbyhq.com/notion            -> ashby: notion
+#   apply.workable.com/acme            -> workable: acme
+#   jobs.smartrecruiters.com/Visa      -> smartrecruiters: Visa  (capital letters matter)
 greenhouse:
   - stripe
   - intercom
@@ -19,3 +23,16 @@ greenhouse:
   - gitlab
   - fastly
   - pagerduty
+lever:
+  - jobgether
+  - dnb
+ashby: []
+workable: []
+smartrecruiters: []
+# Workday, one entry per employer. From an address like
+# https://acme.wd3.myworkdayjobs.com/ExternalSite  use tenant: acme, wd: wd3, site: ExternalSite
+#  - tenant: acme
+#    wd: wd3
+#    site: ExternalSite
+#    name: Acme
+workday: []
