@@ -9,6 +9,7 @@ import os
 import re
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -20,7 +21,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import notify  # noqa: E402
 import state as state_mod  # noqa: E402
 from filters import JobFilter  # noqa: E402
-from sources import greenhouse  # noqa: E402
+from sources import ats, greenhouse  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 FAIL_WARN_AFTER = 3          # consecutive failed runs before warning once
@@ -63,6 +64,10 @@ def required_years(text):
 
 def fetch_description(job):
     """Plain-text job description, or '' if it cannot be fetched."""
+    if job.get("description"):
+        return job["description"]
+    if job.get("source") != "greenhouse":
+        return ats.detail_text(job)
     try:
         _, board, job_id = job["uid"].split(":", 2)
         r = requests.get(DETAIL_API.format(board=board, job_id=job_id), timeout=15,
@@ -88,24 +93,83 @@ def check_experience(job, settings):
     return years > limit, f"asks {years}+ yrs"
 
 
-def collect(settings, companies, st, today):
-    """Fetch all boards. Returns (candidates, ok_boards, failed_boards, seeded_count)."""
-    jf = JobFilter(settings)
-    candidates, ok, failed = [], [], []
-    seeded_jobs = 0
-    for token in companies.get("greenhouse", []):
+def load_companies():
+    """Merge the hand-edited list with the auto-discovered one."""
+    merged = {}
+    for name in ("companies.yaml", "discovered.yaml"):
         try:
-            jobs = greenhouse.fetch_board(token)
-        except greenhouse.SourceError as e:
-            failed.append((token, str(e)))
-            st["board_failures"][token] = st["board_failures"].get(token, 0) + 1
-            continue
-        ok.append(token)
-        st["board_failures"][token] = 0
-        if token in st["warned_boards"]:
-            st["warned_boards"].remove(token)
+            data = load_yaml(name)
+        except FileNotFoundError:
+            data = {}
+        for kind, items in data.items():
+            bucket = merged.setdefault(kind, [])
+            for item in items or []:
+                if item not in bucket:
+                    bucket.append(item)
+    return merged
 
-        first_time = token not in st["seeded_boards"]
+
+def board_list(companies, settings):
+    """Return [(key, fetch_function)] for every board to check."""
+    boards = []
+    for slug in companies.get("greenhouse", []):
+        boards.append((f"greenhouse:{slug}", lambda s=slug: greenhouse.fetch_board(s)))
+    for kind, fn in (("lever", ats.fetch_lever), ("ashby", ats.fetch_ashby),
+                     ("workable", ats.fetch_workable),
+                     ("smartrecruiters", ats.fetch_smartrecruiters)):
+        for slug in companies.get(kind, []):
+            boards.append((f"{kind}:{slug}", lambda s=slug, f=fn: f(s)))
+    terms = settings.get("workday_search_terms", ["security"])
+    for entry in companies.get("workday", []):
+        boards.append((f"workday:{entry['tenant']}", lambda e=entry: ats.fetch_workday(e, terms)))
+    key = os.environ.get("JOOBLE_API_KEY", "").strip()
+    if key:
+        age = settings.get("aggregator_max_age_days", 3)
+        for kw in settings.get("aggregator_keywords", []):
+            boards.append((f"jooble:{kw}", lambda k=kw: ats.fetch_jooble(key, k, age)))
+    return boards
+
+
+def fetch_all(boards):
+    """Fetch every board in parallel. Returns [(key, jobs_or_None, error_or_None)]."""
+    results = {}
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        futures = {pool.submit(fn): key for key, fn in boards}
+        for fut in as_completed(futures):
+            key = futures[fut]
+            try:
+                results[key] = (fut.result(), None)
+            except greenhouse.SourceError as e:
+                results[key] = (None, str(e))
+            except Exception as e:  # never let one board stop the run
+                results[key] = (None, f"unexpected error: {e.__class__.__name__}")
+    return [(key, *results[key]) for key, _ in boards]
+
+
+def fingerprint(job):
+    """Same role posted on two systems (employer page and aggregator) matches."""
+    return re.sub(r"[^a-z0-9]+", " ", f"{job['company']} {job['title']}".lower()).strip()
+
+
+def collect(settings, companies, st, today):
+    """Check all boards. Returns (candidates, ok_boards, failed_boards, seeded_job_count)."""
+    jf = JobFilter(settings)
+    st.setdefault("fingerprints", {})
+    candidates, ok, failed = [], [], []
+    run_fps = set()
+    seeded_jobs = 0
+    for key, jobs, error in fetch_all(board_list(companies, settings)):
+        if error:
+            failed.append((key, error))
+            st["board_failures"][key] = st["board_failures"].get(key, 0) + 1
+            continue
+        ok.append(key)
+        st["board_failures"][key] = 0
+        if key in st["warned_boards"]:
+            st["warned_boards"].remove(key)
+
+        legacy = key.split(":", 1)[1] if key.startswith("greenhouse:") else None
+        first_time = key not in st["seeded_boards"] and legacy not in st["seeded_boards"]
         for job in jobs:
             if not jf.is_ireland(job["location"]):
                 continue
@@ -118,20 +182,25 @@ def collect(settings, companies, st, today):
                 continue
             tier = jf.classify(job["title"])
             if tier == "A":
+                fp = fingerprint(job)
+                if fp in st["fingerprints"] or fp in run_fps:
+                    st["seen"][job["uid"]] = today      # same role already alerted elsewhere
+                    continue
                 skip, note = check_experience(job, settings)
                 if skip:
                     st["seen"][job["uid"]] = today
                     print(f"skipped over-level role: {job['title']} ({note})")
                     continue
                 job["location"] = f"{job['location']} | {note}"
-                candidates.append(job)          # marked seen only after sending
+                run_fps.add(fp)
+                candidates.append(job)                  # marked seen only after sending
             elif tier == "B":
                 st["digest_queue"].append(job)
                 st["seen"][job["uid"]] = today
             else:
-                st["seen"][job["uid"]] = today  # Ireland role that does not match
+                st["seen"][job["uid"]] = today          # Ireland role that does not match
         if first_time:
-            st["seeded_boards"].append(token)
+            st["seeded_boards"].append(key)
     return candidates, ok, failed, seeded_jobs
 
 
@@ -149,6 +218,7 @@ def send_candidates(candidates, st, today, cap, dry):
                 continue
             time.sleep(SEND_PAUSE_SECONDS)
         st["seen"][job["uid"]] = today
+        st.setdefault("fingerprints", {})[fingerprint(job)] = today
         sent += 1
     rest = candidates[cap:]
     for group in chunks(rest, 10):
@@ -164,6 +234,7 @@ def send_candidates(candidates, st, today, cap, dry):
             time.sleep(SEND_PAUSE_SECONDS)
         for job in group:
             st["seen"][job["uid"]] = today
+            st.setdefault("fingerprints", {})[fingerprint(job)] = today
     return sent
 
 
@@ -193,9 +264,9 @@ def health_messages(st, ok, failed, seeded_jobs, total_boards, now, dry):
     for token, reason in failed:
         if st["board_failures"].get(token, 0) >= FAIL_WARN_AFTER and token not in st["warned_boards"]:
             st["warned_boards"].append(token)
-            msgs.append(f"Source problem: Greenhouse board '{token}' has failed "
+            msgs.append(f"Source problem: '{token}' has failed "
                         f"{st['board_failures'][token]} runs in a row ({reason}). "
-                        "Check the token in config/companies.yaml.")
+                        "Check its name in config/companies.yaml.")
     if total_boards and not ok:
         msgs.append("Warning: no job sources could be reached in this run.")
     # Weekly heartbeat, Monday after 08:00 Dublin time.
@@ -212,10 +283,8 @@ def preview(settings, companies):
     """Send the roles open right now that match the filters. Changes no state."""
     jf = JobFilter(settings)
     found = []
-    for token in companies.get("greenhouse", []):
-        try:
-            jobs = greenhouse.fetch_board(token)
-        except greenhouse.SourceError:
+    for key, jobs, error in fetch_all(board_list(companies, settings)):
+        if error:
             continue
         for job in jobs:
             if jf.match(job["title"], job["location"]) == "A":
@@ -245,16 +314,16 @@ def main():
     if args.test:
         notify.send("Test message: your job alert bot is connected and working.")
         print("Test message sent.")
-        preview(load_yaml("settings.yaml"), load_yaml("companies.yaml"))
+        preview(load_yaml("settings.yaml"), load_companies())
         return
 
     settings = load_yaml("settings.yaml")
-    companies = load_yaml("companies.yaml")
+    companies = load_companies()
     now = datetime.now(ZoneInfo("Europe/Dublin"))
     today = now.strftime("%Y-%m-%d")
 
     st = state_mod.load()
-    total_boards = len(companies.get("greenhouse", []))
+    total_boards = len(board_list(companies, settings))
     candidates, ok, failed, seeded_jobs = collect(settings, companies, st, today)
 
     print(f"boards ok: {len(ok)}/{total_boards}; failed: {len(failed)}; "
