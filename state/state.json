@@ -9,7 +9,26 @@
   "elastic": 0,
   "fastly": 0,
   "gitlab": 0,
+  "greenhouse:airbnb": 0,
+  "greenhouse:asana": 0,
+  "greenhouse:cloudflare": 0,
+  "greenhouse:coinbase": 0,
+  "greenhouse:datadog": 0,
+  "greenhouse:dropbox": 0,
+  "greenhouse:elastic": 0,
+  "greenhouse:fastly": 0,
+  "greenhouse:gitlab": 0,
+  "greenhouse:intercom": 0,
+  "greenhouse:mongodb": 0,
+  "greenhouse:okta": 0,
+  "greenhouse:pagerduty": 0,
+  "greenhouse:reddit": 0,
+  "greenhouse:squarespace": 0,
+  "greenhouse:stripe": 0,
+  "greenhouse:twilio": 0,
   "intercom": 0,
+  "lever:dnb": 0,
+  "lever:jobgether": 1,
   "mongodb": 0,
   "okta": 0,
   "pagerduty": 0,
@@ -19,6 +38,7 @@
   "twilio": 0
  },
  "digest_queue": [],
+ "fingerprints": {},
  "last_digest_date": "2026-12-11",
  "last_heartbeat_week": "2026-W50",
  "seeded_boards": [
@@ -38,7 +58,8 @@
   "squarespace",
   "gitlab",
   "fastly",
-  "pagerduty"
+  "pagerduty",
+  "lever:dnb"
  ],
  "seen": {
   "gh:airbnb:8303971": "2026-12-07",
@@ -371,7 +392,16 @@
   "gh:twilio:8405809": "2026-12-07",
   "gh:twilio:8405811": "2026-12-07",
   "gh:twilio:8405815": "2026-12-07",
-  "gh:twilio:8437974": "2026-12-07"
+  "gh:twilio:8437974": "2026-12-07",
+  "lever:dnb:07ec4fae-2194-4c30-8c99-1362fe67b57e": "2026-12-11",
+  "lever:dnb:095c459e-4451-46c6-b51b-ca0e4f0c39d0": "2026-12-11",
+  "lever:dnb:3efe2312-64a1-4b74-8370-d3cfc0e13f34": "2026-12-11",
+  "lever:dnb:6177efa4-abab-42c7-8d72-82ca0085d70f": "2026-12-11",
+  "lever:dnb:62312a89-331f-40ab-afc1-7b178958da96": "2026-12-11",
+  "lever:dnb:c6c4520e-78bb-4d3c-8618-43d20ef9d21d": "2026-12-11",
+  "lever:dnb:ce04ce55-c974-4735-bec5-24730866049a": "2026-12-11",
+  "lever:dnb:d73918ce-0bc9-4a6f-bb0a-668a90bd72dd": "2026-12-11",
+  "lever:dnb:ee35e53c-83d2-4939-9bf0-1ca1bf964eaa": "2026-12-11"
  },
  "warned_boards": []
 }
