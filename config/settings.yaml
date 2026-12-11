@@ -63,6 +63,7 @@ exclude:
   - Manager
   - Intern
   - Internship
+  - Graduate
   - Sales
   - Account Executive
   - Recruiter
@@ -95,6 +96,26 @@ locations:
 
 # Skip roles whose description asks for more than this many years of experience.
 max_years_required: 3
+
+# Workday boards are searched with these words (Workday has no "all jobs" feed).
+workday_search_terms:
+  - security
+  - SOC
+  - cyber
+  - vulnerability
+  - identity
+
+# Jooble (optional, needs the JOOBLE_API_KEY secret): broad search for smaller firms.
+aggregator_keywords:
+  - security engineer
+  - application security
+  - SOC analyst
+  - cloud security engineer
+  - vulnerability management
+  - devsecops
+  - detection engineer
+  - IAM engineer
+aggregator_max_age_days: 3
 
 # Safety limits
 max_instant_alerts_per_run: 15
