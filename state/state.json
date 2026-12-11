@@ -67,7 +67,7 @@
   "greenhouse:twilio": 0,
   "intercom": 0,
   "lever:dnb": 0,
-  "lever:jobgether": 0,
+  "lever:jobgether": 1,
   "mongodb": 0,
   "okta": 0,
   "pagerduty": 0,
