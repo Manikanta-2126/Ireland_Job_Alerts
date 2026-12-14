@@ -67,7 +67,7 @@
   "greenhouse:twilio": 0,
   "intercom": 0,
   "lever:dnb": 0,
-  "lever:jobgether": 3,
+  "lever:jobgether": 0,
   "mongodb": 0,
   "okta": 0,
   "pagerduty": 0,
@@ -1468,7 +1468,5 @@
   "sr:version1:744000165936009": "2026-12-11",
   "sr:version1:744000166424003": "2026-12-11"
  },
- "warned_boards": [
-  "lever:jobgether"
- ]
+ "warned_boards": []
 }
