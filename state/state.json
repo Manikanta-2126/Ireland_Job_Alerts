@@ -85,7 +85,7 @@
  "digest_queue": [],
  "fingerprints": {},
  "last_digest_date": "2026-12-13",
- "last_heartbeat_week": "2026-W50",
+ "last_heartbeat_week": "2026-W51",
  "seeded_boards": [
   "stripe",
   "intercom",
@@ -1077,6 +1077,7 @@
   "lever:jobgether:34967d4e-74aa-42e9-be2f-737a8b269484": "2026-12-11",
   "lever:jobgether:3a72788f-42dd-4997-b05a-bd16ec7d9fb2": "2026-12-11",
   "lever:jobgether:3c9a8585-1d61-4c1b-976a-3fcf8c97fe93": "2026-12-11",
+  "lever:jobgether:3d9d3aae-44c9-4183-86ff-b9f80d869ad7": "2026-12-14",
   "lever:jobgether:3de85bb3-f48f-4d5f-bdaf-02bce32c98ce": "2026-12-11",
   "lever:jobgether:42247b28-e4b2-4d4c-bbbc-924911edf77e": "2026-12-11",
   "lever:jobgether:44f8f307-4a78-4ded-8609-1816dc9c7a7d": "2026-12-11",
