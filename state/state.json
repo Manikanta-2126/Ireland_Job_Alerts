@@ -67,7 +67,7 @@
   "greenhouse:twilio": 0,
   "intercom": 0,
   "lever:dnb": 0,
-  "lever:jobgether": 0,
+  "lever:jobgether": 1,
   "mongodb": 0,
   "okta": 0,
   "pagerduty": 0,
@@ -84,7 +84,7 @@
  },
  "digest_queue": [],
  "fingerprints": {},
- "last_digest_date": "2026-12-13",
+ "last_digest_date": "2026-12-14",
  "last_heartbeat_week": "2026-W51",
  "seeded_boards": [
   "stripe",
