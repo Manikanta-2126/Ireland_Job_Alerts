@@ -86,7 +86,7 @@
  },
  "digest_queue": [],
  "fingerprints": {},
- "last_digest_date": "2026-12-15",
+ "last_digest_date": "2026-12-16",
  "last_heartbeat_week": "2026-W51",
  "seeded_boards": [
   "stripe",
@@ -1257,6 +1257,7 @@
   "lever:jobgether:a5aebaa2-adec-49f9-8985-8a5ceea8f8d4": "2026-12-11",
   "lever:jobgether:a8bec12e-ce70-4c80-9cf1-f786d7c60c48": "2026-12-11",
   "lever:jobgether:a9ba0deb-2a7f-4bac-858f-7a0234422068": "2026-12-11",
+  "lever:jobgether:a9f2f57a-2560-4762-988f-2729386e1762": "2026-12-16",
   "lever:jobgether:aac6096c-835a-4872-be4c-6057420a9cf8": "2026-12-11",
   "lever:jobgether:abdafa98-830c-4d2a-bfa7-4bdafb683831": "2026-12-14",
   "lever:jobgether:abe870aa-8361-405e-b0c2-515fa88fe404": "2026-12-11",
