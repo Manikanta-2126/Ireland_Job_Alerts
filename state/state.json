@@ -69,7 +69,7 @@
   "greenhouse:twilio": 0,
   "intercom": 0,
   "lever:dnb": 0,
-  "lever:jobgether": 0,
+  "lever:jobgether": 1,
   "mongodb": 0,
   "okta": 0,
   "pagerduty": 0,
@@ -84,7 +84,28 @@
   "stripe": 0,
   "twilio": 0
  },
- "digest_queue": [],
+ "digest_queue": [
+  {
+   "company": "Version 1",
+   "detail_url": "https://api.smartrecruiters.com/v1/companies/Version1/postings/744000167721312",
+   "location": "Dublin, County Dublin, Ireland",
+   "posted": "2026-12-17T16:42:57.755Z",
+   "source": "smartrecruiters",
+   "title": "ASPIRE GSC \u2013 Service Desk Level 1/Level 2 Analyst",
+   "uid": "sr:Version1:744000167721312",
+   "url": "https://jobs.smartrecruiters.com/Version1/744000167721312"
+  },
+  {
+   "company": "Version 1",
+   "detail_url": "https://api.smartrecruiters.com/v1/companies/version1/postings/744000167721312",
+   "location": "Dublin, County Dublin, Ireland",
+   "posted": "2026-12-17T16:42:57.755Z",
+   "source": "smartrecruiters",
+   "title": "ASPIRE GSC \u2013 Service Desk Level 1/Level 2 Analyst",
+   "uid": "sr:version1:744000167721312",
+   "url": "https://jobs.smartrecruiters.com/version1/744000167721312"
+  }
+ ],
  "fingerprints": {},
  "last_digest_date": "2026-12-17",
  "last_heartbeat_week": "2026-W51",
@@ -1531,6 +1552,7 @@
   "sr:Version1:744000167434789": "2026-12-16",
   "sr:Version1:744000167485314": "2026-12-16",
   "sr:Version1:744000167494319": "2026-12-16",
+  "sr:Version1:744000167721312": "2026-12-17",
   "sr:abbvie:3743990013615156": "2026-12-11",
   "sr:abbvie:3743990013659886": "2026-12-11",
   "sr:abbvie:3743990013928286": "2026-12-11",
@@ -1668,7 +1690,8 @@
   "sr:version1:744000167218029": "2026-12-15",
   "sr:version1:744000167434789": "2026-12-16",
   "sr:version1:744000167485314": "2026-12-16",
-  "sr:version1:744000167494319": "2026-12-16"
+  "sr:version1:744000167494319": "2026-12-16",
+  "sr:version1:744000167721312": "2026-12-17"
  },
  "warned_boards": []
 }
