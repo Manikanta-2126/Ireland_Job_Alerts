@@ -69,7 +69,7 @@
   "greenhouse:twilio": 0,
   "intercom": 0,
   "lever:dnb": 0,
-  "lever:jobgether": 4,
+  "lever:jobgether": 0,
   "mongodb": 0,
   "okta": 0,
   "pagerduty": 0,
@@ -1218,6 +1218,7 @@
   "lever:jobgether:295ba8be-31f0-4be6-a07c-793bd463d667": "2026-12-11",
   "lever:jobgether:29c15f49-54bb-4d0a-8c2a-4848f61696c4": "2026-12-16",
   "lever:jobgether:29c443d1-f01b-40b9-967c-0f1fd2e41c96": "2026-12-11",
+  "lever:jobgether:2a13d712-3fe9-4a21-a536-041e7f17453e": "2026-12-18",
   "lever:jobgether:2c44e27e-9b56-42e7-903c-7f084065648e": "2026-12-11",
   "lever:jobgether:2cbee427-97a5-4d2f-9674-a879481d264e": "2026-12-18",
   "lever:jobgether:2d01f513-e02e-4066-81fa-5fbeb2cb881e": "2026-12-15",
@@ -1735,7 +1736,5 @@
   "sr:version1:744000167904136": "2026-12-18",
   "sr:version1:744000167905099": "2026-12-18"
  },
- "warned_boards": [
-  "lever:jobgether"
- ]
+ "warned_boards": []
 }
