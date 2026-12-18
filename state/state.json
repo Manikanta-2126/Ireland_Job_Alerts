@@ -84,30 +84,9 @@
   "stripe": 0,
   "twilio": 0
  },
- "digest_queue": [
-  {
-   "company": "Version 1",
-   "detail_url": "https://api.smartrecruiters.com/v1/companies/Version1/postings/744000167721312",
-   "location": "Dublin, County Dublin, Ireland",
-   "posted": "2026-12-17T16:42:57.755Z",
-   "source": "smartrecruiters",
-   "title": "ASPIRE GSC \u2013 Service Desk Level 1/Level 2 Analyst",
-   "uid": "sr:Version1:744000167721312",
-   "url": "https://jobs.smartrecruiters.com/Version1/744000167721312"
-  },
-  {
-   "company": "Version 1",
-   "detail_url": "https://api.smartrecruiters.com/v1/companies/version1/postings/744000167721312",
-   "location": "Dublin, County Dublin, Ireland",
-   "posted": "2026-12-17T16:42:57.755Z",
-   "source": "smartrecruiters",
-   "title": "ASPIRE GSC \u2013 Service Desk Level 1/Level 2 Analyst",
-   "uid": "sr:version1:744000167721312",
-   "url": "https://jobs.smartrecruiters.com/version1/744000167721312"
-  }
- ],
+ "digest_queue": [],
  "fingerprints": {},
- "last_digest_date": "2026-12-17",
+ "last_digest_date": "2026-12-18",
  "last_heartbeat_week": "2026-W51",
  "seeded_boards": [
   "stripe",
