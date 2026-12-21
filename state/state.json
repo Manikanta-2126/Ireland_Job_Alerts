@@ -87,7 +87,9 @@
   "twilio": 0
  },
  "digest_queue": [],
- "fingerprints": {},
+ "fingerprints": {
+  "jobgether sr full stack engineer threat intelligence": "2026-12-21"
+ },
  "last_digest_date": "2026-12-21",
  "last_heartbeat_week": "2026-W52",
  "seeded_boards": [
@@ -1259,6 +1261,7 @@
   "lever:jobgether:38084e6d-5e0e-4c4f-b120-5afab7a64a4d": "2026-12-14",
   "lever:jobgether:38c1419b-e7e4-4466-acc5-426c566d6c02": "2026-12-18",
   "lever:jobgether:3a72788f-42dd-4997-b05a-bd16ec7d9fb2": "2026-12-11",
+  "lever:jobgether:3bbcc6cb-b37c-49e1-8cc3-9250ca2b9d9b": "2026-12-21",
   "lever:jobgether:3bc8b896-a5b4-452d-b7e5-d68932b6f6b9": "2026-12-14",
   "lever:jobgether:3c9a8585-1d61-4c1b-976a-3fcf8c97fe93": "2026-12-11",
   "lever:jobgether:3cfa4696-7255-4da5-8d66-7943ce531520": "2026-12-17",
