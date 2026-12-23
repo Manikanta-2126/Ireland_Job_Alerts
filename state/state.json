@@ -90,7 +90,7 @@
  "fingerprints": {
   "jobgether sr full stack engineer threat intelligence": "2026-12-21"
  },
- "last_digest_date": "2026-12-22",
+ "last_digest_date": "2026-12-23",
  "last_heartbeat_week": "2026-W52",
  "seeded_boards": [
   "stripe",
@@ -1264,6 +1264,7 @@
   "lever:jobgether:21bfa3d6-ee4e-4287-8306-e5360666ad45": "2026-12-23",
   "lever:jobgether:231d483b-50a3-4a34-8759-fa9165aa169a": "2026-12-14",
   "lever:jobgether:23a4ae90-d44c-4ee4-a233-45de310c8e4c": "2026-12-11",
+  "lever:jobgether:23bfe6d7-9c1b-4a4f-978c-846baa578755": "2026-12-23",
   "lever:jobgether:23d64c80-0776-4c29-ab45-9c7c20132916": "2026-12-23",
   "lever:jobgether:2716e776-ece3-4d05-a8d7-92a44c99763c": "2026-12-14",
   "lever:jobgether:2866aa7d-acfc-4efb-8387-d824425bfa3f": "2026-12-11",
@@ -1277,6 +1278,7 @@
   "lever:jobgether:2c44e27e-9b56-42e7-903c-7f084065648e": "2026-12-11",
   "lever:jobgether:2cbee427-97a5-4d2f-9674-a879481d264e": "2026-12-18",
   "lever:jobgether:2d01f513-e02e-4066-81fa-5fbeb2cb881e": "2026-12-15",
+  "lever:jobgether:2d6e1176-829b-4011-9c00-d724f6e210a6": "2026-12-23",
   "lever:jobgether:2e8d6867-d816-4865-8837-d128f9ff0287": "2026-12-11",
   "lever:jobgether:2e9abdbd-f1bd-4fd9-b443-869f38aa7a06": "2026-12-17",
   "lever:jobgether:2f03ef7e-6adc-44a3-a6ef-63ee577e24f9": "2026-12-16",
