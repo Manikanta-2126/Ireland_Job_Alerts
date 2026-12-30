@@ -71,7 +71,7 @@
   "greenhouse:twilio": 0,
   "intercom": 0,
   "lever:dnb": 0,
-  "lever:jobgether": 1,
+  "lever:jobgether": 0,
   "mongodb": 0,
   "okta": 0,
   "pagerduty": 0,
@@ -88,6 +88,7 @@
  },
  "digest_queue": [],
  "fingerprints": {
+  "jobgether senior security engineer detection response": "2026-12-30",
   "jobgether sr full stack engineer threat intelligence": "2026-12-21",
   "jobgether sr product security architect": "2026-12-23"
  },
@@ -1528,6 +1529,7 @@
   "lever:jobgether:d22b6285-f021-4752-a4c9-09f983f3102e": "2026-12-15",
   "lever:jobgether:d26ee43b-95ff-4b1c-97bb-facdba012f00": "2026-12-14",
   "lever:jobgether:d5e49cb5-aebd-48ed-8f9d-97c7283e9f3c": "2026-12-11",
+  "lever:jobgether:d6465dea-93ad-4d6a-bd7c-fb82a8442229": "2026-12-30",
   "lever:jobgether:d6c19f4d-cf91-4397-a872-347eb0e78acf": "2026-12-11",
   "lever:jobgether:d7423335-ab4a-4aa3-bedc-54a5b0e87c2f": "2026-12-16",
   "lever:jobgether:d7d6c8da-bfbe-4464-a04b-f70049ac582d": "2026-12-11",
